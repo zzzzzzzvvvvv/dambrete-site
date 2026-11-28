@@ -1,0 +1,143 @@
+/* Dambrete: the public site (privacy policy and the app's page).
+   The palette is the app's own (ui/theme/Color.kt), light and dark. */
+
+:root {
+  --bg: #FDF8F3;
+  --surface: #FFFFFF;
+  --text: #2A1F15;
+  --muted: #5C4A3A;
+  --brand: #7A5230;
+  --brand-soft: #EFDFCE;
+  --accent: #2E6B5E;
+  --rule: #E4D6C6;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16130F;
+    --surface: #221E19;
+    --text: #F2E9DF;
+    --muted: #CDBDAC;
+    --brand: #EFDFCE;
+    --brand-soft: #3A2716;
+    --accent: #6FD3BC;
+    --rule: #3A3129;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  /* The app's own floor is 16sp for a reader with average vision (Task 33);
+     a page read at arm's length on a phone gets a little more. */
+  font-size: 18px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+main, header.site, footer.site {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+header.site {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 2rem;
+  padding-bottom: 1rem;
+}
+
+header.site img {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  flex: none;
+}
+
+header.site .name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+header.site .tagline {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+}
+
+nav.site {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 1rem;
+  display: flex;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+nav.site a {
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.5rem 0;      /* a 44px+ target on a phone */
+}
+nav.site a[aria-current="page"] {
+  color: var(--text);
+  border-bottom: 3px solid var(--brand);
+}
+
+h1 { font-size: 1.8rem; line-height: 1.25; margin: 2rem 0 0.5rem; }
+h2 { font-size: 1.3rem; line-height: 1.3; margin: 2.25rem 0 0.5rem; }
+h3 { font-size: 1.05rem; margin: 1.5rem 0 0.25rem; }
+
+p, li { max-width: 40rem; }
+ul { padding-left: 1.25rem; }
+li + li { margin-top: 0.35rem; }
+
+.lead { font-size: 1.15rem; }
+.meta { color: var(--muted); }
+
+.note {
+  background: var(--brand-soft);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+}
+.note p { margin: 0; }
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+.shots li { margin: 0; max-width: none; }
+.shots img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  display: block;
+}
+.shots figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem; }
+
+footer.site {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+}
